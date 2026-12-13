@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ececec; --fg: #1c1c1c; --dim: #666; --line: #cfcfcf;
+  --field: #fff; --hover: #dcdcdc; --active: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e; --fg: #e8e8e8; --dim: #9a9a9a; --line: #333;
+    --field: #2b2b2b; --hover: #303030; --active: #3a3a3a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: transparent; overflow: hidden; }
+body {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  font: 13px system-ui, sans-serif; color: var(--fg); user-select: none;
+}
+body.page { background: var(--bg); }
+#bar { height: 68px; flex: none; background: var(--bg); border-top: 1px solid var(--line); }
+#nav, #strip { display: flex; align-items: center; gap: 2px; padding: 0 4px; }
+#nav { height: 34px; }
+#strip { height: 33px; }
+button {
+  flex: none; width: 28px; height: 26px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--fg); font: inherit; font-size: 15px;
+  line-height: 1; cursor: pointer; padding: 0;
+}
+button:hover { background: var(--hover); }
+#addr {
+  flex: 1; min-width: 0; height: 26px; margin: 0 4px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 13px; outline: none;
+  background: var(--field); color: var(--fg); font: inherit; user-select: text;
+}
+#addr:focus { border-color: var(--dim); }
+#tabs {
+  flex: 1; min-width: 0; display: flex; gap: 2px; height: 28px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tab {
+  flex: 1 1 180px; min-width: 60px; max-width: 220px; display: flex;
+  align-items: center; gap: 6px; padding: 0 4px 0 8px; border-radius: 6px;
+  color: var(--dim); cursor: default; overflow: hidden;
+}
+.tab:hover { background: var(--hover); }
+.tab.active { background: var(--active); color: var(--fg); }
+.tab.pinned { flex: none; min-width: 0; width: 32px; padding: 0 8px; }
+.tab.pinned .title, .tab.pinned .x { display: none; }
+.tab img { flex: none; width: 16px; height: 16px; }
+.tab.loading img { opacity: .4; }
+.tab .title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab .x { width: 18px; height: 18px; font-size: 12px; border-radius: 4px; visibility: hidden; }
+.tab:hover .x, .tab.active .x { visibility: visible; }
+#sugg { flex: none; background: var(--bg); border-top: 1px solid var(--line); padding: 4px; }
+.s { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border-radius: 6px; }
+.s.sel, .s:hover { background: var(--hover); }
+.s img { flex: none; width: 16px; height: 16px; }
+.s span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s .u { color: var(--dim); flex: 0 1 auto; }
+.s .t { flex: 0 1 auto; max-width: 55%; }
+#restore { display: none; }
+body.collapsed #bar, body.collapsed #sugg { display: none; }
+body.collapsed #restore {
+  display: block; width: 100%; height: 100%; border-radius: 6px 0 0 0;
+  background: var(--bg); font-size: 11px;
+}
+
+/* Prominent, touch-sized hide / show buttons */
+#hide {
+  width: 52px; height: 30px; margin-left: 2px; font-size: 20px;
+  background: var(--fg); color: var(--bg); border-radius: 15px;
+}
+#hide:hover, #hide:active { background: var(--dim); }
+body.collapsed #restore {
+  font-size: 22px; background: var(--fg); color: var(--bg); border-radius: 14px 0 0 0;
+}
