@@ -1,13 +1,7 @@
 :root {
-  color-scheme: light dark;
-  --bg: #ececec; --fg: #1c1c1c; --dim: #666; --line: #cfcfcf;
-  --field: #fff; --hover: #dcdcdc; --active: #fff;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1e1e1e; --fg: #e8e8e8; --dim: #9a9a9a; --line: #333;
-    --field: #2b2b2b; --hover: #303030; --active: #3a3a3a;
-  }
+  color-scheme: dark;
+  --bg: #1e1e1e; --fg: #e8e8e8; --dim: #9a9a9a; --line: #333;
+  --field: #2b2b2b; --hover: #303030; --active: #3a3a3a;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; background: transparent; overflow: hidden; }
